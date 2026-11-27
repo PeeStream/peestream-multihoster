@@ -1,4 +1,12 @@
+<p align="center">
+  <a href="https://peestream.com/go/github-multihoster" target="_blank" rel="noopener noreferrer">
+    <img src="assets/branding/peestream-logo-horizontal.svg" alt="PeeStream Multi-Hoster for WordPress" width="380" style="max-width: 100%;">
+  </a>
+</p>
+
 # PeeStream Multi-Hoster (MVP)
+
+The official multi-source player and self-healing fallback plugin for WordPress by **[PeeStream](https://peestream.com/go/github-multihoster)** (`peestream.com` / `peeplayer.com`): keep several video sources per post, show only the ones that are alive, and let dead links heal themselves.
 
 Version 0.3.4 - Phase 1, Phase 2 status engine and Phase 3 adapter/queue foundation. A WordPress plugin for manually storing multiple video sources per public post and rendering a source selector/player.
 
@@ -66,4 +74,4 @@ The **Settings → PeeStream Host Accounts** page shows `pending` (queued + retr
 - **License:** GNU General Public License v2 (GPLv2) - see `LICENSE`.
 - **Security policy:** see `SECURITY.md`. Report vulnerabilities privately; never post credentials, keys or nonces in a public Issue.
 - **Release integrity:** `SHA256SUMS` lists the SHA-256 of the release asset `peestream-multihoster.zip`. Download the asset, put `SHA256SUMS` beside it and run `sha256sum -c SHA256SUMS`. Rebuild locally with `scripts/build-release.sh` (byte-reproducible).
-- **Official support:** `https://peestream.com` or the WJunction support thread.
+- **Official support:** [peestream.com](https://peestream.com/go/github-multihoster) or the WJunction support thread.

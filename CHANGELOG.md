@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5 - Live `/api/file/info` envelope fix and release refresh
+- Fixed `PSMH_PeeStream_Adapter::file_info()` to unwrap the live PeeStream API `{"status": 200, "msg": "OK", "result": [...]}` response envelope (preserving backward compatibility with flat payloads), and properly map envelope `401`/`403` to `invalid_credentials` and per-item `404` to terminal `file_not_found`.
+- Added contract regression tests in `tests/test-api-adapter.php` covering live `api_odg()` envelopes, `403`, and `404` responses.
+- Removed stale Phase 3 scaffold wording from `README.md` and rebuilt reproducible `dist/peestream-multihoster.zip` (also including branding and Early Adopter Promo updates).
+
 ## 0.3.4 - Repository hygiene and reproducible release
 - Added GPLv2 `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` and `SHA256SUMS` to the repository, matching the other PeeStream client packages.
 - Added `scripts/build-release.sh`: fixed timestamps, allowlisted file list and explicit compression, so `dist/peestream-multihoster.zip` is byte-reproducible. The package now ships `LICENSE` next to the plugin files.

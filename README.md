@@ -8,7 +8,7 @@
 
 The official multi-source player and self-healing fallback plugin for WordPress by **[PeeStream](https://peestream.com/go/github-multihoster)** (`peestream.com` / `peeplayer.com`): keep several video sources per post, show only the ones that are alive, and let dead links heal themselves.
 
-Version 0.3.4 - Phase 1, Phase 2 status engine and Phase 3 adapter/queue foundation. A WordPress plugin for manually storing multiple video sources per public post and rendering a source selector/player.
+Version 0.3.5 - Phase 1, Phase 2 status engine and Phase 3 adapter/queue foundation. A WordPress plugin for manually storing multiple video sources per public post and rendering a source selector/player.
 
 ## Included
 - Per-post `_psmh_sources` metadata: `hoster`, `url`, `label`, `order`, `status` (`alive`, `dead`, `checking`).
@@ -42,8 +42,6 @@ Run `php tests/test-plugin.php` (requires PHP CLI). This is a lightweight unit h
 - Settings page: **Settings → PeeStream Host Accounts**. Requires `manage_options`; keys are never rendered back.
 - Credentials use authenticated encryption (libsodium secretbox when available, otherwise AES-256-GCM). Unique `LOGGED_IN_KEY` and `NONCE_KEY` constants are required; there is no plaintext fallback. Changing either key makes old values undecryptable, so rotate only with an explicit migration plan.
 - Adapter interface/registry is in `includes/interface-hoster-adapter.php` and `includes/class-adapter-registry.php`.
-- PeeStream adapter is intentionally a guarded scaffold: the spec identifies POST `/add` and GET `/api/file/info`, but does not define auth transport, required fields, response schema, folder semantics, or remote-upload completion contract. Network operations remain disabled until these are verified. The browser add-on GET `/api/upload/url` is not used as a substitute.
-- Durable healing queue, fetching, temporary-file staging, uploads and automatic link replacement are not implemented in this step.
 - Run `php tests/test-credentials.php` to test crypto and adapter registration.
 
 

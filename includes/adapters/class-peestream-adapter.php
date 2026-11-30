@@ -15,5 +15,22 @@ final class PSMH_PeeStream_Adapter implements PSMH_Hoster_Adapter {
         if($status<200||$status>=300||$file==='')return array('ok'=>false,'code'=>'remote_ingest_rejected','http_status'=>$status,'retryable'=>$status>=500);
         return array('ok'=>true,'file_code'=>sanitize_text_field($file),'via'=>isset($body['result']['via'])?sanitize_key($body['result']['via']):'');
     }
-    public function file_info($filecode,$credentials){if(!$filecode||!$credentials)return array('ok'=>false,'code'=>'invalid_input','terminal'=>true);$r=$this->request('/api/file/info',array('key'=>$credentials,'file_code'=>$filecode));if(empty($r['ok']))return $r;$body=$r['body'];$row=isset($body[0])&&is_array($body[0])?$body[0]:$body;$state=isset($row['state'])?sanitize_key($row['state']):'';if(!in_array($state,array('pending','processing','ready','failed'),true))return array('ok'=>false,'code'=>'unknown_state','retryable'=>true);return array('ok'=>true,'state'=>$state,'embed'=>isset($row['embed'])?esc_url_raw($row['embed'],array('https')):'','link'=>isset($row['link'])?esc_url_raw($row['link'],array('https')):'','error'=>isset($row['error'])?sanitize_text_field($row['error']):'');}
+    public function file_info($filecode,$credentials){
+        if(!$filecode||!$credentials)return array('ok'=>false,'code'=>'invalid_input','terminal'=>true);
+        $r=$this->request('/api/file/info',array('key'=>$credentials,'file_code'=>$filecode));
+        if(empty($r['ok']))return $r;
+        $body=$r['body'];
+        if(isset($body['status'])&&(int)$body['status']>=400){
+            $st=(int)$body['status'];
+            return array('ok'=>false,'code'=>in_array($st,array(401,403),true)?'invalid_credentials':'api_error','http_status'=>$st,'retryable'=>$st>=500);
+        }
+        $payload=(isset($body['result'])&&is_array($body['result']))?$body['result']:$body;
+        $row=isset($payload[0])&&is_array($payload[0])?$payload[0]:$payload;
+        if(isset($row['status'])&&(int)$row['status']===404){
+            return array('ok'=>false,'code'=>'file_not_found','terminal'=>true,'retryable'=>false);
+        }
+        $state=isset($row['state'])?sanitize_key($row['state']):'';
+        if(!in_array($state,array('pending','processing','ready','failed'),true))return array('ok'=>false,'code'=>'unknown_state','retryable'=>true);
+        return array('ok'=>true,'state'=>$state,'embed'=>isset($row['embed'])?esc_url_raw($row['embed'],array('https')):'','link'=>isset($row['link'])?esc_url_raw($row['link'],array('https')):'','error'=>isset($row['error'])?sanitize_text_field($row['error']):'');
+    }
 }
